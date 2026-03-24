@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  proxy:
+    build: .
+    ports:
+      - 8080:8080
+    environment:
+      - MAIN_SERVER_PORT=http://math1:8081
+      - PASSIVE_SERVER_PORT=http://math2:8082
+    depends_on:
+      - math1
+      - math2
+
+  math1:
+    build: .
+    ports:
+      - 8081:8081
+    command: ["java","-jar","app.jar","--server.port=8081"]
+
+  math2:
+    build: .
+    ports:
+      - 8082:8081
+    command: ["java","-jar","app.jar","--server.port=8082"]

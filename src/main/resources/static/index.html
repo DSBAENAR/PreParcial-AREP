@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathService</title>
+</head>
+<body>
+    <h1>Math Service - activo pasivo</h1>
+
+    <h2>Suma dos números</h2>
+    <label for="">Primer número</label>
+    <input type="number" value="" id="num1">
+    <label for="">Segundo numero</label>
+    <input type="number" value="" id="num2">
+    <button onclick="calcSum()">Calcular</button>
+    <div id="sumResult"></div>
+
+    <script>
+        base_url = "/api/proxy/math/sum?"
+        function calcSum(){
+            var num1 = document.getElementById("num1").value;
+            var num2 = document.getElementById("num2").value;
+
+            fetch(base_url + "firstNum=" + num1 + "&secondNum=" + num2)
+            .then(response => response.json())
+            .then(data =>{
+                    mathResult = JSON.parse(data.result);
+                    document.getElementById("sumResult").innerHTML = "Resultado: " + mathResult.result + " (servidor: " + data.server + ")";
+                }
+            )
+        }
+    </script>
+</body>
+</html>
